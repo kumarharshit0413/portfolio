@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@keyframes floatBG {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-24px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.bg-orb {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(99,102,241,0.6), transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(236,72,153,0.45), transparent 40%);
+  filter: blur(60px);
+  animation: floatBG 9s ease-in-out infinite;
+  position: absolute;
+  z-index: -1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
